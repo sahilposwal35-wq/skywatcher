@@ -40,39 +40,39 @@ live weather data.
 ```
 skywatcher/
 │
-├── client/                              # React + Vite frontend
+├── client/    # React + Vite frontend
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── AIInsights.jsx           # AI panel, comfort score, trip rating, chat
-│   │   │   ├── AlertsPanel.jsx          # Dismissable AI-generated alerts
-│   │   │   ├── CitySearch.jsx           # Debounced city autocomplete search
-│   │   │   ├── CitySidebar.jsx          # Saved cities sidebar
-│   │   │   ├── ForecastStrip.jsx        # 3-day forecast cards
-│   │   │   ├── HistoryChart.jsx         # Recharts temperature history
-│   │   │   └── WeatherCard.jsx          # Main current weather display
+│   │   │   ├── AIInsights.jsx     # AI panel, comfort score, trip rating, chat
+│   │   │   ├── AlertsPanel.jsx      # Dismissable AI-generated alerts
+│   │   │   ├── CitySearch.jsx    # Debounced city autocomplete search
+│   │   │   ├── CitySidebar.jsx    # Saved cities sidebar
+│   │   │   ├── ForecastStrip.jsx   # 3-day forecast cards
+│   │   │   ├── HistoryChart.jsx    # Recharts temperature history
+│   │   │   └── WeatherCard.jsx   # Main current weather display
 │   │   ├── context/
-│   │   │   └── WeatherContext.jsx       # Global state + socket update handlers
+│   │   │   └── WeatherContext.jsx  # Global state + socket update handlers
 │   │   ├── hooks/
-│   │   │   └── useWeatherSocket.js      # Socket.IO subscription hook
+│   │   │   └── useWeatherSocket.js   # Socket.IO subscription hook
 │   │   ├── utils/
-│   │   │   └── api.js                   # Axios client + all API methods
-│   │   ├── App.jsx                      # Root layout + ErrorBoundary
-│   │   └── index.css                    # CSS variables and design system
+│   │   │   └── api.js       # Axios client + all API methods
+│   │   ├── App.jsx         # Root layout + ErrorBoundary
+│   │   └── index.css   # CSS variables and design system
 │   ├── index.html
 │   └── vite.config.js
 │
-├── server/                              # Node.js + Express backend
+├── server/                 # Node.js + Express backend
 │   ├── models/
-│   │   └── Weather.js                   # WeatherSnapshot, Alert, SavedCity schemas
+│   │   └── Weather.js        # WeatherSnapshot, Alert, SavedCity schemas
 │   ├── routes/
-│   │   └── weather.js                   # All REST API endpoints
+│   │   └── weather.js      # All REST API endpoints
 │   ├── utils/
-│   │   ├── aiService.js                 # Gemini AI analysis + chat + fallback logic
-│   │   └── weatherService.js            # WeatherAPI wrapper + response normaliser
-│   ├── index.js                         # Express + Socket.IO + cron scheduler
+│   │   ├── aiService.js     # Gemini AI analysis + chat + fallback logic
+│   │   └── weatherService.js     # WeatherAPI wrapper + response normaliser
+│   ├── index.js        # Express + Socket.IO + cron scheduler
 │   └── .env.example
 │
-└── package.json                         # Root scripts
+└── package.json  # Root scripts
 ```
 
 ---
@@ -136,21 +136,17 @@ cd skywatcher
 ```bash
 npm run install:all
 ```
-
 Or manually:
-
 ```bash
 cd server && npm install
 cd ../client && npm install
 ```
 
 ### 3. Set up environment variables
-
 ```bash
 cd server
 cp .env.example .env
 ```
-
 Edit `server/.env`:
 ```env
 PORT=5000
@@ -200,7 +196,6 @@ Press F12 → Console and check for red errors. Usually a missing `.env` file or
 - [ ] JWT authentication — personal city lists per account
 - [ ] Redis caching — cut WeatherAPI calls for popular cities
 - [ ] Email/SMS alerts via Nodemailer or Twilio
-- [ ] Unit and integration tests with Jest + Supertest
 ---
 ## License
 MIT — free to use, modify, and distribute.

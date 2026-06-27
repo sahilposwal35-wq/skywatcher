@@ -1,0 +1,183 @@
+/* SkyWatcher Design System*/
+
+:root {
+  /* Core palette */
+  --sky-void: #030f25;
+  --sky-deep: #0d1525;
+  --sky-layer: #111d33;
+  --sky-panel: #162138;
+  --sky-border: #1e2f4a;
+  --sky-muted: #2a3f5f;
+
+  /* Accent — electric cyan */
+  --cyan: #00d4ff;
+  --cyan-dim: rgba(0, 212, 255, 0.12);
+  --cyan-glow: rgba(0, 212, 255, 0.35);
+
+  /* Data green */
+  --green: #00e5a0;
+  --green-dim: rgba(0, 229, 160, 0.1);
+
+  /* Alert amber */
+  --amber: #ffb547;
+  --amber-dim: rgba(255, 181, 71, 0.12);
+
+  /* Danger red */
+  --red: #ff4d6a;
+  --red-dim: rgba(255, 77, 106, 0.12);
+
+  /* Text */
+  --text-primary: #e8f0ff;
+  --text-secondary: #7a93b8;
+  --text-muted: #4a6080;
+
+  /* Type */
+  --font-ui: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--sky-void);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--sky-deep); }
+::-webkit-scrollbar-thumb { background: var(--sky-muted); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyan-dim); }
+
+/* Selection */
+::selection { background: var(--cyan-dim); color: var(--cyan); }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Utilities */
+.mono { font-family: var(--font-mono); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip: rect(0,0,0,0);
+  overflow: hidden;
+}
+
+/* Animated starfield background */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 229, 160, 0.03) 0%, transparent 40%),
+    var(--sky-void);
+}
+
+/* Card base */
+.card {
+  background: var(--sky-panel);
+  border: 1px solid var(--sky-border);
+  border-radius: 12px;
+}
+
+.card-glow {
+  box-shadow: 0 0 0 1px var(--cyan-dim), 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Pulse animation for live dot */
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.animate-fade-up { animation: fade-up 0.4s var(--ease) both; }
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--sky-panel) 25%,
+    var(--sky-muted) 37%,
+    var(--sky-panel) 63%
+  );
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 6px;
+}
+
+/* Button base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s var(--ease);
+  text-decoration: none;
+}
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--cyan);
+  color: var(--sky-void);
+}
+.btn-primary:hover:not(:disabled) {
+  background: #33dcff;
+  box-shadow: 0 0 20px var(--cyan-glow);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--sky-border);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--sky-layer);
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: var(--red-dim);
+  color: var(--red);
+  border: 1px solid rgba(255, 77, 106, 0.25);
+}
+.btn-danger:hover:not(:disabled) { background: rgba(255, 77, 106, 0.2); }

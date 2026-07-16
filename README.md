@@ -49,11 +49,11 @@ The feature I'm most proud of is the AI fallback system. When Gemini reaches its
 
 ## Home Page
 
-![Home Page](Screenshots/Home.png)
+![Home Page](Screenshots/%20Home.png)
 
 ## Weather Search
 
-![Weather Search](Screenshots/Search.png)
+![Weather Search](Screenshots/%20Search.png)
 
 ## Project Structure
 

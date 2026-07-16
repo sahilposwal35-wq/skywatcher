@@ -24,7 +24,15 @@ const io = new Server(server, {
 });
 
 // Middleware
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+const cors = require("cors");
+
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://skywatcher-five.vercel.app"
+  ],
+  credentials: true
+}));
 app.use(express.json());
 
 const limiter = rateLimit({

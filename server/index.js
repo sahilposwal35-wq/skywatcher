@@ -24,7 +24,6 @@ const io = new Server(server, {
 });
 
 // Middleware
-const cors = require("cors");
 
 app.use(cors({
   origin: [
